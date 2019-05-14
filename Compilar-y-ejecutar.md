@@ -1,10 +1,37 @@
+## Consideraciones generales
+
+Existen múltiples implementaciones de MPI.
+Cada una de ellas proporciona su propio "compilador" (mpicc) y su propio comando de ejecución (mpirun/mpiexec).
+En la siguiente sección comprenderás por qué escribo "compilador" entre comillas.
+
+Las implementaciones más habituales de código abierto son **OpenMPI** y **MPICH**,
+aunque es frecuente utilizar implementaciones propietarias optimizadas para un hardware concreto: IntelMPI, HPMPI, etc.
+
+Para este tutorial nos servirá cualquier implementación,
+pero es **muy importante** que tanto `mpicc` como `mpirun` pertenezcan a la misma implementación.
+Aunque esto pueda parecer obvio, es relativamente frecuente que si se instalan 2 implementaciones de MPI (por ejemplo, MPICH y OpenMPI), `mpicc` se enlace con una de ellas mientras que `mpirun` lo hace con la otra.
+En este caso, muchas veces no producirá un error explícito a la hora de ejecutar,
+pero sí que observaremos un comportamiento anómalo.
+Por ejemplo, que al ejecutar un Hello World se ejecuten tantos procesos como hemos solicitado,
+pero todos ellos indiquen que tienen rango 0.
+
+En Linux, cada implementación de MPI instala sus comandos con el nombre propio de la implementación.
+Por ejemplo, MPICH crea los comandos `mpicc.mpich` y `mpirun.mpich`.
+`mpicc` y `mpirun` en el fondo solo son enlaces simbólicos a una de las implementaciones.
+Podemos verlo ejecutando:
+
+```
+  namei /usr/bin/mpicc
+  namei /usr/bin/mpirun
+```
+
 ## Compilación
 
 Para compilar un programa MPI lo haremos con la siguiente instrucción:
 
 ```mpicc -Wall -o fichero_ejecutable fichero_fuente.c```
 
-`mpicc` es un script que por debajo utiliza un compilador de c.
+`mpicc` no es un compilador en sí, sino que es un script o wrapper que por debajo utiliza un compilador de c.
 Típicamente, `gcc` en linux y `clang` en OS X.
 Podemos ver el contenido de este script ejecutando:
 
@@ -31,7 +58,8 @@ pero el único que nos interesa por ahora es `-n` (o `-np` ya que son sinónimos
 Los argumentos del programa son aquellos a los que accedemos desde nuestro código usando las variables que normalmente
 denominamos `argc` y `argv`.
 
-Entonces, típicamente ejecutaremos un programa paralelo de la siguiente forma:
+Entonces, ejecutaremos un programa paralelo de la siguiente forma:
 
 ```mpirun -n NUM_PROCESOS ./fichero_binario [ARGUMENTOS]
 
+¡Cada implementación de MPI puede tener distintos argumentos! Por ejemplo, OpenMPI admite un argumento `-stdin RANK` con el que podemos redirigir la entrada estandar a cualquier proceso en lugar del 0 (por defecto). MPICH admiete un argumento `-l`, con el que cada línea mostrada por pantalla proveniente de `stdout` o `stderr` vendrá etiquetada con el rango del proceso que la ha generado.
