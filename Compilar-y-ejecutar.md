@@ -21,21 +21,21 @@ Por ejemplo, MPICH crea los comandos `mpicc.mpich` y `mpirun.mpich`.
 Podemos verlo ejecutando:
 
 ```
-  namei /usr/bin/mpicc
-  namei /usr/bin/mpirun
+$ namei /usr/bin/mpicc
+$ namei /usr/bin/mpirun
 ```
 
 ## Compilación
 
 Para compilar un programa MPI lo haremos con la siguiente instrucción:
 
-```mpicc -Wall -o fichero_ejecutable fichero_fuente.c```
+```$ mpicc -Wall -o fichero_ejecutable fichero_fuente.c```
 
 `mpicc` no es un compilador en sí, sino que es un script o wrapper que por debajo utiliza un compilador de c.
 Típicamente, `gcc` en linux y `clang` en OS X.
 Podemos ver el contenido de este script ejecutando:
 
-```more /usr/bin/mpicc```
+```$ more /usr/bin/mpicc```
 
 Dentro de ese script, la variable `CC` es la que contiene el compilador de C utilizado (por ejemplo, `CC=gcc`).
 Por lo tanto, los argumentos que podremos utilizar al compilar con `mpicc` son los mismos que podemos utilizar con `gcc`, `clang`, o el compilador subyacente.
@@ -48,7 +48,7 @@ Si queremos ser más puristas, podemos incluso utilizar los flags `-Wpedantic` o
 
 Para ejecutar utilizaremos `mpirun` de la siguiente forma:
 
-```mpirun [ARGUMENTOS_DE_MPIRUN] ./fichero_binario [ARGUMENTOS_DEL_PROGRAMA]```
+```$ mpirun [ARGUMENTOS_DE_MPIRUN] ./fichero_binario [ARGUMENTOS_DEL_PROGRAMA]```
 
 Como véis, tenemos por un lado los argumentos de `mpirun`, y por otro los argumentos de nuestro programa.
 la lista de argumentos admitidos por `mpirun` se pueden ver en su página de manual, ejecutando `man mpirun`,
@@ -60,6 +60,6 @@ denominamos `argc` y `argv`.
 
 Entonces, ejecutaremos un programa paralelo de la siguiente forma:
 
-```mpirun -n NUM_PROCESOS ./fichero_binario [ARGUMENTOS]
+```$ mpirun -n NUM_PROCESOS ./fichero_binario [ARGUMENTOS]
 
 ¡Cada implementación de MPI puede tener distintos argumentos! Por ejemplo, OpenMPI admite un argumento `-stdin RANK` con el que podemos redirigir la entrada estandar a cualquier proceso en lugar del 0 (por defecto). MPICH admiete un argumento `-l`, con el que cada línea mostrada por pantalla proveniente de `stdout` o `stderr` vendrá etiquetada con el rango del proceso que la ha generado.
