@@ -62,4 +62,11 @@ Entonces, ejecutaremos un programa paralelo de la siguiente forma:
 
 ```$ mpirun -n NUM_PROCESOS ./fichero_binario [ARGUMENTOS]
 
-¡Cada implementación de MPI puede tener distintos argumentos! Por ejemplo, OpenMPI admite un argumento `-stdin RANK` con el que podemos redirigir la entrada estandar a cualquier proceso en lugar del 0 (por defecto). MPICH admiete un argumento `-l`, con el que cada línea mostrada por pantalla proveniente de `stdout` o `stderr` vendrá etiquetada con el rango del proceso que la ha generado.
+Para obtener un buen rendimiento paralelo,
+el número de procesos a ejecutar en paralelo debería ser igual o menos al número de núcleos de computación en nuestra computadora (como norma general, aunque existen excepciones).
+Si ejecutamos un número mayor de procesos,
+éstos se pelearán por conseguir tiempo de CPU y al final el tiempo total de ejecución se resentirá,
+pudiendo incluso tardar más tiempo que la versión secuencial.
+No obstante, sí puede ser interesante ejecutar más procesos que núcleos en momentos puntuales para comprobar que el resultado de la paralelización es correcto.
+
+Además de `-n`, cada implementación de MPI puede tener distintos argumentos! Por ejemplo, OpenMPI admite un argumento `-stdin RANK` con el que podemos redirigir la entrada estandar a cualquier proceso en lugar del 0 (por defecto). MPICH admiete un argumento `-l`, con el que cada línea mostrada por pantalla proveniente de `stdout` o `stderr` vendrá etiquetada con el rango del proceso que la ha generado.
