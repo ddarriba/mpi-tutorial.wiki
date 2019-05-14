@@ -38,7 +38,7 @@ Podemos ver el contenido de este script ejecutando:
 ```$ more /usr/bin/mpicc```
 
 Dentro de ese script, la variable `CC` es la que contiene el compilador de C utilizado (por ejemplo, `CC=gcc`).
-Por lo tanto, los argumentos que podremos utilizar al compilar con `mpicc` son los mismos que podemos utilizar con `gcc`, `clang`, o el compilador subyacente.
+Por lo tanto, los argumentos que podremos utilizar al compilar con `mpicc` son los mismos que podemos utilizar con `gcc`, `clang`, o el compilador subyacente que corresponda.
 
 Como recomendación, compilaremos siempre utilizando el flag `-Wall` para activar los warnings.
 De este modo podremos corregir pequeños errores potenciales que nos podrían dar algún que otro dolor de cabeza.
