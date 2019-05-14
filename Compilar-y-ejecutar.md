@@ -60,7 +60,7 @@ denominamos `argc` y `argv`.
 
 Entonces, ejecutaremos un programa paralelo de la siguiente forma:
 
-```$ mpirun -n NUM_PROCESOS ./fichero_binario [ARGUMENTOS]
+```$ mpirun -n NUM_PROCESOS ./fichero_binario [ARGUMENTOS]```
 
 Para obtener un buen rendimiento paralelo,
 el número de procesos a ejecutar en paralelo debería ser igual o menos al número de núcleos de computación en nuestra computadora (como norma general, aunque existen excepciones).
