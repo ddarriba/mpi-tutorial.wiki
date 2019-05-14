@@ -19,7 +19,7 @@ Para compilar el ejemplo, lo haremos con la siguiente instrucción:
    ¿Qué comportamiento esperarías? ¿Qué ha ocurrido?
 
 
-## Explicaciones
+## Explicación
 
 1. Los procesos se ejecutan totalmente en paralelo e independientes entre sí.
    Por lo tanto, cada uno imprimirá su saludo cuando ejecute esa línea,
