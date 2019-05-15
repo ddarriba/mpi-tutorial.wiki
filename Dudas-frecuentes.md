@@ -1,6 +1,6 @@
 ### En las operaciones que tienen un buffer de entrada y otro de salida, ¿pueden solaparse?
 
-En MPI existen varias operaciones colectivas que tienen buffers de entrada y salida. Por ejemplo, `MPI_Gather(void * sendbuf, ..., void * recvbuf, ...)`. Qué ocurre si usamos el mismo buffer para ambas?
+En MPI existen varias operaciones colectivas que tienen buffers de entrada y salida. Por ejemplo, `MPI_Scatter(void * sendbuf, ..., void * recvbuf, ...)`. ¿Qué ocurre si usamos el mismo buffer para ambas?
 ```
 int vector[nprocs * 4];
 MPI_Scatter(vector, 4, MPI_INT, vector, 4, MPI_INT, 0, MPI_COMM_WORLD);
