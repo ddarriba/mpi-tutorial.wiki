@@ -1,12 +1,5 @@
 ## Consideraciones generales
 
-Existen múltiples implementaciones de MPI.
-Cada una de ellas proporciona su propio "compilador" (mpicc) y su propio comando de ejecución (mpirun/mpiexec).
-En la siguiente sección comprenderás por qué escribo "compilador" entre comillas.
-
-Las implementaciones más habituales de código abierto son **OpenMPI** y **MPICH**,
-aunque es frecuente utilizar implementaciones propietarias optimizadas para un hardware concreto: IntelMPI, HPMPI, etc.
-
 Para este tutorial nos servirá cualquier implementación,
 pero es **muy importante** que tanto `mpicc` como `mpirun` pertenezcan a la misma implementación.
 Aunque esto pueda parecer obvio, es relativamente frecuente que si se instalan 2 implementaciones de MPI (por ejemplo, MPICH y OpenMPI), `mpicc` se enlace con una de ellas mientras que `mpirun` lo hace con la otra.
